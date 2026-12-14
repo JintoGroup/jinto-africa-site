@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>
+/* 分享站资源/链接授权：所有站内请求必须带 sharecode，否则服务端返回「链接不完整」占位页 */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var s = q.get("sharecode") || "";
+  try {
+    if (s) sessionStorage.setItem("jinto-share", s);
+    else s = sessionStorage.getItem("jinto-share") || "";
+  } catch (e) {}
+  if (!s && /workbuddy\.host$/.test(location.hostname)) s = "S3ZOP4N4YI";
+  window.JINTO_SHARE = s;
+  window.withShare = function (href) {
+    if (!s || !href) return href;
+    if (/^(https?:|mailto:|tel:|#|javascript:|data:|\/\/)/i.test(href)) return href;
+    try {
+      var u = new URL(href, location.href);
+      if (u.origin !== location.origin) return href;
+      if (!u.searchParams.has("sharecode")) u.searchParams.set("sharecode", s);
+      var base = location.pathname.replace(/[^/]*$/, "");
+      var rel = u.pathname.indexOf(base) === 0 ? u.pathname.slice(base.length) : u.pathname.replace(/^\/+/, "");
+      return rel + u.search + u.hash;
+    } catch (e) { return href; }
+  };
+  function fixA(a) {
+    var h = a.getAttribute("href");
+    if (!h) return;
+    var f = window.withShare(h);
+    if (f !== h) a.setAttribute("href", f);
+  }
+  function fixImg(img) {
+    var src = img.getAttribute("src");
+    if (!src) return;
+    var f = window.withShare(src);
+    if (f !== src) img.setAttribute("src", f);
+  }
+  function fixNodes(root) {
+    if (!root || root.nodeType !== 1) return;
+    if (root.matches) {
+      if (root.matches("a[href]")) fixA(root);
+      if (root.matches("img[src]")) fixImg(root);
+    }
+    if (root.querySelectorAll) {
+      root.querySelectorAll("a[href]").forEach(fixA);
+      root.querySelectorAll("img[src]").forEach(fixImg);
+    }
+  }
+  document.addEventListener("DOMContentLoaded", function () { fixNodes(document.body); });
+  // 动态渲染的产品卡/图片/链接自动补码
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(function (records) {
+      records.forEach(function (r) {
+        (r.addedNodes || []).forEach(fixNodes);
+      });
+    });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  }
+  // 兜底：点击瞬间再确认一次（覆盖任何时序下生成的链接）
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest("a[href]");
+    if (a) fixA(a);
+  }, true);
+  // 产品卡图片 / 名称点击进详情
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest && e.target.closest("[data-detail-sku]");
+    if (!el) return;
+    if (e.target.closest("a, button, input, select, textarea")) return;
+    location.href = window.withShare("product.html?sku=" + encodeURIComponent(el.getAttribute("data-detail-sku")));
+  });
+})();
+</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="询价单模板，用于整理产品与数量发送报价请求。">
+  <title>询价单模板 | Jinto Group</title>
+  <link rel="stylesheet" href="css/style.css?sharecode=S3ZOP4N4YI">
+  <style>
+    .quote-sheet { max-width: 780px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; background: #fff; }
+    .quote-sheet h2 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+    .quote-sheet .quote-tip { font-size: 12px; color: var(--muted); margin: 0 0 20px; }
+    .quote-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .quote-table th, .quote-table td { border: 1px solid var(--line); padding: 10px; text-align: left; }
+    .quote-table th { background: var(--surface); font-weight: 600; }
+    .quote-table td { height: 42px; color: #9AA6B2; }
+    .quote-table th:first-child, .quote-table td:first-child { width: 28%; }
+    .quote-table th:last-child, .quote-table td:last-child { width: 16%; }
+    @media print { .site-header, .site-footer, .cta-band, .lang-switch { display: none !important; } section { padding: 0; } }
+  </style>
+
+
+
+<link rel="canonical" href="https://jinto-africa.com/quote-template.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jinto-africa.com/quote-template.html?lang=zh">
+<link rel="alternate" hreflang="en" href="https://jinto-africa.com/quote-template.html?lang=en">
+<link rel="alternate" hreflang="pt-PT" href="https://jinto-africa.com/quote-template.html?lang=pt">
+<link rel="alternate" hreflang="x-default" href="https://jinto-africa.com/quote-template.html">
+<meta name="keywords" content="询价单,模板,报价 quote template, quotation modelo de cotação">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jinto Group">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:title" content="Quote Template | Jinto Group">
+<meta property="og:description" content="Quote template for organizing products and quantities into a quotation request.">
+<meta property="og:url" content="https://jinto-africa.com/quote-template.html">
+<meta property="og:image" content="https://jinto-africa.com/images/logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quote Template | Jinto Group">
+<meta name="twitter:description" content="Quote template for organizing products and quantities into a quotation request.">
+<meta name="twitter:image" content="https://jinto-africa.com/images/logo.jpg">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://jinto-africa.com/#organization", "name": "Jinto Group", "alternateName": "金拓集团", "legalName": "Jinto Group", "url": "https://jinto-africa.com/", "logo": "https://jinto-africa.com/images/logo.jpg", "areaServed": ["Mozambique", "Zambia", "East Africa", "Southern Africa"], "address": {"@type": "PostalAddress", "addressCountry": "MO", "addressLocality": "Maputo"}, "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": "+86-139-3043-3358", "email": "paul_gaoyiqi@163.com", "availableLanguage": ["Chinese", "English", "Portuguese"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://jinto-africa.com/#website", "url": "https://jinto-africa.com/", "name": "Jinto Group", "inLanguage": ["zh-CN", "en", "pt-PT"], "publisher": {"@id": "https://jinto-africa.com/#organization"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://jinto-africa.com/quote-template.html#webpage", "url": "https://jinto-africa.com/quote-template.html", "name": "Quote Template | Jinto Group", "description": "Quote template for organizing products and quantities into a quotation request.", "inLanguage": ["zh-CN", "en", "pt-PT"], "isPartOf": {"@id": "https://jinto-africa.com/#website"}, "about": {"@id": "https://jinto-africa.com/#organization"}}</script>
+
+</head>
+<body><header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><div class="brand-mark">J</div><div><div class="brand-name">Jinto Group</div><div class="brand-sub">Mozambique · China</div></div></a>
+    <nav class="nav" id="nav">
+      <a href="products.html" data-i18n="nav_products">产品</a><a href="index.html#categorias" data-i18n="nav_categories">品类</a><a href="about.html" data-i18n="nav_about">关于我们</a><a href="downloads.html" data-i18n="nav_downloads">资料下载</a><a href="rfq.html" class="nav-rfq" data-i18n="rfq">询价单 <span class="rfq-badge" data-rfq-badge style="display:none"></span></a><a href="contact.html" data-i18n="nav_contact">联系我们</a>
+    </nav>
+    <div class="header-actions"><div class="lang-switch"></div><a href="#" class="btn btn-whatsapp btn-sm" data-wa data-i18n="quote_now">询价咨询</a><button class="btn btn-outline btn-sm mobile-toggle" id="mobile-toggle">Menu</button></div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="container"><span class="eyebrow" data-i18n="downloads_eyebrow">文档</span><h1 data-i18n="quote_title_zh">询价单</h1><p data-i18n="dl_quote_d">填写后通过 WhatsApp 发送，即可获得报价。</p></div>
+</section>
+<section>
+  <div class="quote-sheet">
+    <h2>Jinto Group — <span data-i18n="quote_title_zh">询价单</span></h2>
+    <p class="quote-tip" data-i18n="logistics_inline">因需从中国采购、集货与清关，到货存在延迟，请预留 3–6 周。</p>
+    <div class="field"><label data-i18n="q_name">姓名</label><input></div>
+    <div class="field"><label data-i18n="q_company">公司</label><input></div>
+    <div class="field"><label data-i18n="q_country">国家 · WhatsApp</label><input></div>
+    <table class="quote-table">
+      <thead><tr><th data-i18n="q_sku">型号</th><th data-i18n="q_product">产品</th><th data-i18n="q_qty">数量</th></tr></thead>
+      <tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody>
+    </table>
+    <div class="field" style="margin-top:18px"><label data-i18n="q_notes">备注</label><textarea rows="3"></textarea></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <a href="#" class="btn btn-whatsapp" data-wa data-i18n="send_btn">通过 WhatsApp 发送</a>
+      <button class="btn btn-outline" onclick="window.print()" data-i18n="dl_print">打印 / 存为 PDF</button>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><h4>Jinto Group</h4><p data-i18n="footer_tag">面向莫桑比克及东非的供应服务。中国集货，马普托交付。</p></div>
+    <div><h4 data-i18n="footer_menu">导航</h4><ul><li><a href="products.html" data-i18n="nav_products">产品</a></li><li><a href="about.html" data-i18n="nav_about">关于我们</a></li><li><a href="downloads.html" data-i18n="nav_downloads">资料下载</a></li><li><a href="contact.html" data-i18n="nav_contact">联系我们</a></li></ul></div>
+    <div><h4 data-i18n="footer_contact">联系方式</h4><p>WhatsApp: <span data-site-whatsapp>+86 139 3043 3358</span><br>微信: <span data-site-wechat>gaoyiqi123456</span><br><span data-site-email>paul_gaoyiqi@163.com</span></p></div>
+  </div>
+  <div class="container footer-bottom">© 2026 Jinto Group. <span data-i18n="footer_rights">保留所有权利。</span></div>
+  <div class="container footer-disclaimer" data-i18n="footer_disclaimer">独立采购代理，非品牌授权经销商。所有商标归各自权利人所有。</div>
+</footer>
+<script src="js/icons.js?sharecode=S3ZOP4N4YI"></script><script src="data/products.js?sharecode=S3ZOP4N4YI"></script><script src="js/rfq.js?sharecode=S3ZOP4N4YI"></script><script src="js/main.js?sharecode=S3ZOP4N4YI"></script>
+</body>
+</html>

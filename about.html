@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>
+/* 分享站资源/链接授权：所有站内请求必须带 sharecode，否则服务端返回「链接不完整」占位页 */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var s = q.get("sharecode") || "";
+  try {
+    if (s) sessionStorage.setItem("jinto-share", s);
+    else s = sessionStorage.getItem("jinto-share") || "";
+  } catch (e) {}
+  if (!s && /workbuddy\.host$/.test(location.hostname)) s = "S3ZOP4N4YI";
+  window.JINTO_SHARE = s;
+  window.withShare = function (href) {
+    if (!s || !href) return href;
+    if (/^(https?:|mailto:|tel:|#|javascript:|data:|\/\/)/i.test(href)) return href;
+    try {
+      var u = new URL(href, location.href);
+      if (u.origin !== location.origin) return href;
+      if (!u.searchParams.has("sharecode")) u.searchParams.set("sharecode", s);
+      var base = location.pathname.replace(/[^/]*$/, "");
+      var rel = u.pathname.indexOf(base) === 0 ? u.pathname.slice(base.length) : u.pathname.replace(/^\/+/, "");
+      return rel + u.search + u.hash;
+    } catch (e) { return href; }
+  };
+  function fixA(a) {
+    var h = a.getAttribute("href");
+    if (!h) return;
+    var f = window.withShare(h);
+    if (f !== h) a.setAttribute("href", f);
+  }
+  function fixImg(img) {
+    var src = img.getAttribute("src");
+    if (!src) return;
+    var f = window.withShare(src);
+    if (f !== src) img.setAttribute("src", f);
+  }
+  function fixNodes(root) {
+    if (!root || root.nodeType !== 1) return;
+    if (root.matches) {
+      if (root.matches("a[href]")) fixA(root);
+      if (root.matches("img[src]")) fixImg(root);
+    }
+    if (root.querySelectorAll) {
+      root.querySelectorAll("a[href]").forEach(fixA);
+      root.querySelectorAll("img[src]").forEach(fixImg);
+    }
+  }
+  document.addEventListener("DOMContentLoaded", function () { fixNodes(document.body); });
+  // 动态渲染的产品卡/图片/链接自动补码
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(function (records) {
+      records.forEach(function (r) {
+        (r.addedNodes || []).forEach(fixNodes);
+      });
+    });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  }
+  // 兜底：点击瞬间再确认一次（覆盖任何时序下生成的链接）
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest("a[href]");
+    if (a) fixA(a);
+  }, true);
+  // 产品卡图片 / 名称点击进详情
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest && e.target.closest("[data-detail-sku]");
+    if (!el) return;
+    if (e.target.closest("a, button, input, select, textarea")) return;
+    location.href = window.withShare("product.html?sku=" + encodeURIComponent(el.getAttribute("data-detail-sku")));
+  });
+})();
+</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="了解 Jinto Group 金拓集团：中国直采、深圳集货、马普托交付，服务莫桑比克及东非市场的批发采购服务商。">
+  <title>关于我们 — Jinto Group 金拓集团</title>
+  <link rel="stylesheet" href="css/style.css?sharecode=S3ZOP4N4YI">
+
+
+
+<link rel="canonical" href="https://jinto-africa.com/about.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jinto-africa.com/about.html?lang=zh">
+<link rel="alternate" hreflang="en" href="https://jinto-africa.com/about.html?lang=en">
+<link rel="alternate" hreflang="pt-PT" href="https://jinto-africa.com/about.html?lang=pt">
+<link rel="alternate" hreflang="x-default" href="https://jinto-africa.com/about.html">
+<meta name="keywords" content="Jinto Group,金拓集团,中国采购,深圳集货,马普托,莫桑比克,关于我们 Jinto Group, China sourcing, Shenzhen consolidation, Maputo, Mozambique, about us Jinto Group, compras na China, Shenzhen, Maputo, sobre nós">
+<meta name="robots" content="index,follow">
+<meta name="geo.region" content="MZ">
+<meta name="geo.placename" content="Maputo, Mozambique">
+<meta name="geo.position" content="-25.969;32.573">
+<meta name="ICBM" content="-25.969, 32.573">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jinto Group">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:title" content="About Us — Jinto Group">
+<meta property="og:description" content="Learn about Jinto Group: China sourcing, Shenzhen consolidation and Maputo delivery — a wholesale sourcing partner for Mozambique and East Africa.">
+<meta property="og:url" content="https://jinto-africa.com/about.html">
+<meta property="og:image" content="https://jinto-africa.com/images/logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About Us — Jinto Group">
+<meta name="twitter:description" content="Learn about Jinto Group: China sourcing, Shenzhen consolidation and Maputo delivery — a wholesale sourcing partner for Mozambique and East Africa.">
+<meta name="twitter:image" content="https://jinto-africa.com/images/logo.jpg">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://jinto-africa.com/#organization", "name": "Jinto Group", "alternateName": "金拓集团", "legalName": "Jinto Group", "url": "https://jinto-africa.com/", "logo": "https://jinto-africa.com/images/logo.jpg", "areaServed": ["Mozambique", "Zambia", "East Africa", "Southern Africa"], "address": {"@type": "PostalAddress", "addressCountry": "MO", "addressLocality": "Maputo"}, "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": "+86-139-3043-3358", "email": "paul_gaoyiqi@163.com", "availableLanguage": ["Chinese", "English", "Portuguese"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://jinto-africa.com/#website", "url": "https://jinto-africa.com/", "name": "Jinto Group", "inLanguage": ["zh-CN", "en", "pt-PT"], "publisher": {"@id": "https://jinto-africa.com/#organization"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://jinto-africa.com/about.html#webpage", "url": "https://jinto-africa.com/about.html", "name": "About Us — Jinto Group", "description": "Learn about Jinto Group: China sourcing, Shenzhen consolidation and Maputo delivery — a wholesale sourcing partner for Mozambique and East Africa.", "inLanguage": ["zh-CN", "en", "pt-PT"], "isPartOf": {"@id": "https://jinto-africa.com/#website"}, "about": {"@id": "https://jinto-africa.com/#organization"}}</script>
+
+</head>
+<body><header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><div class="brand-mark">J</div><div><div class="brand-name">Jinto Group</div><div class="brand-sub">Mozambique · China</div></div></a>
+    <nav class="nav" id="nav">
+      <a href="products.html" data-i18n="nav_products">产品</a><a href="index.html#categorias" data-i18n="nav_categories">品类</a><a href="about.html" data-i18n="nav_about">关于我们</a><a href="downloads.html" data-i18n="nav_downloads">资料下载</a><a href="rfq.html" class="nav-rfq" data-i18n="rfq">询价单 <span class="rfq-badge" data-rfq-badge style="display:none"></span></a><a href="contact.html" data-i18n="nav_contact">联系我们</a>
+    </nav>
+    <div class="header-actions"><div class="lang-switch"></div><a href="#" class="btn btn-whatsapp btn-sm" data-wa data-i18n="quote_now">询价咨询</a><button class="btn btn-outline btn-sm mobile-toggle" id="mobile-toggle">Menu</button></div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="container"><span class="eyebrow" data-i18n="about_eyebrow">关于我们</span><h1 data-i18n="about_title">Jinto Group</h1><p data-i18n="about_desc">我们连接中国工厂与莫桑比克及周边国家的企业、分销商与渠道商。</p></div>
+</section>
+<section>
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-card"><h3 data-i18n="about_title">Jinto Group</h3><p data-i18n="about_p1">我们与中国的工厂及集货仓合作，每批货物在发运前检验，并跟踪到马普托。</p></div>
+      <div class="info-card"><h3 data-i18n="why_title">采购流程</h3><p data-i18n="about_p2">本网站是产品展示目录，不在线销售。议价、报价与付款由销售团队通过 WhatsApp 直接完成。</p></div>
+      <div class="info-card"><h3 data-i18n="cat_title">产品品类</h3><p data-i18n="about_p3">业务覆盖手机、电脑、打印、办公设备、劳保用品、医疗器械、音频、按摩健康及充电配件。</p></div>
+      <div class="info-card"><h3 data-i18n="footer_contact">联系方式</h3><p>WhatsApp: <span data-site-whatsapp>+86 139 3043 3358</span><br>E-mail: <span data-site-email>paul_gaoyiqi@163.com</span><br>Maputo, Moçambique</p></div>
+    </div>
+    <div class="wholesale-band" style="border-radius:var(--radius);margin-top:28px">
+      <div class="container"><h2 data-i18n="wholesale_title">批发为主 · 兼营零售</h2><p data-i18n="wholesale_desc">面向企业、渠道商与终端客户，量大从优，支持按需配单。</p></div>
+    </div>
+    <div style="margin-top:36px">
+      <div class="section-head"><h2 data-i18n="company_profile_title">公司信息</h2><p data-i18n="company_profile_sub">以下信息待补充后对外展示</p></div>
+      <div id="company-profile"></div>
+    </div>
+    <div class="logistics-card">
+      <div class="log-icon" id="about-log-icon"></div>
+      <div><h3 data-i18n="logistics_title">关于物流时效</h3><p data-i18n="logistics_desc">所有商品自中国采购、深圳集货后发运。跨境采购与清关需要时间，到货通常需 3–6 周。请提前规划库存，具体时效以正式报价为准。</p></div>
+    </div>
+    <div style="margin-top:32px"><a href="products.html" class="btn btn-primary" data-i18n="hero_btn1">浏览产品</a></div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><h4>Jinto Group</h4><p data-i18n="footer_tag">面向莫桑比克及东非的供应服务。中国集货，马普托交付。</p></div>
+    <div><h4 data-i18n="footer_menu">导航</h4><ul><li><a href="products.html" data-i18n="nav_products">产品</a></li><li><a href="about.html" data-i18n="nav_about">关于我们</a></li><li><a href="downloads.html" data-i18n="nav_downloads">资料下载</a></li><li><a href="contact.html" data-i18n="nav_contact">联系我们</a></li></ul></div>
+    <div><h4 data-i18n="footer_contact">联系方式</h4><p>WhatsApp: <span data-site-whatsapp>+86 139 3043 3358</span><br>微信: <span data-site-wechat>gaoyiqi123456</span><br><span data-site-email>paul_gaoyiqi@163.com</span></p></div>
+  </div>
+  <div class="container footer-bottom">© 2026 Jinto Group. <span data-i18n="footer_rights">保留所有权利。</span></div>
+  <div class="container footer-disclaimer" data-i18n="footer_disclaimer">独立采购代理，非品牌授权经销商。所有商标归各自权利人所有。</div>
+</footer>
+<script src="js/icons.js?sharecode=S3ZOP4N4YI"></script><script src="data/products.js?sharecode=S3ZOP4N4YI"></script><script src="js/rfq.js?sharecode=S3ZOP4N4YI"></script><script src="js/main.js?sharecode=S3ZOP4N4YI"></script>
+<script>document.getElementById("about-log-icon").innerHTML = window.icon("clock");</script>
+</body>
+</html>

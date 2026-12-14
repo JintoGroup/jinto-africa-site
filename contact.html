@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>
+/* 分享站资源/链接授权：所有站内请求必须带 sharecode，否则服务端返回「链接不完整」占位页 */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var s = q.get("sharecode") || "";
+  try {
+    if (s) sessionStorage.setItem("jinto-share", s);
+    else s = sessionStorage.getItem("jinto-share") || "";
+  } catch (e) {}
+  if (!s && /workbuddy\.host$/.test(location.hostname)) s = "S3ZOP4N4YI";
+  window.JINTO_SHARE = s;
+  window.withShare = function (href) {
+    if (!s || !href) return href;
+    if (/^(https?:|mailto:|tel:|#|javascript:|data:|\/\/)/i.test(href)) return href;
+    try {
+      var u = new URL(href, location.href);
+      if (u.origin !== location.origin) return href;
+      if (!u.searchParams.has("sharecode")) u.searchParams.set("sharecode", s);
+      var base = location.pathname.replace(/[^/]*$/, "");
+      var rel = u.pathname.indexOf(base) === 0 ? u.pathname.slice(base.length) : u.pathname.replace(/^\/+/, "");
+      return rel + u.search + u.hash;
+    } catch (e) { return href; }
+  };
+  function fixA(a) {
+    var h = a.getAttribute("href");
+    if (!h) return;
+    var f = window.withShare(h);
+    if (f !== h) a.setAttribute("href", f);
+  }
+  function fixImg(img) {
+    var src = img.getAttribute("src");
+    if (!src) return;
+    var f = window.withShare(src);
+    if (f !== src) img.setAttribute("src", f);
+  }
+  function fixNodes(root) {
+    if (!root || root.nodeType !== 1) return;
+    if (root.matches) {
+      if (root.matches("a[href]")) fixA(root);
+      if (root.matches("img[src]")) fixImg(root);
+    }
+    if (root.querySelectorAll) {
+      root.querySelectorAll("a[href]").forEach(fixA);
+      root.querySelectorAll("img[src]").forEach(fixImg);
+    }
+  }
+  document.addEventListener("DOMContentLoaded", function () { fixNodes(document.body); });
+  // 动态渲染的产品卡/图片/链接自动补码
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(function (records) {
+      records.forEach(function (r) {
+        (r.addedNodes || []).forEach(fixNodes);
+      });
+    });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  }
+  // 兜底：点击瞬间再确认一次（覆盖任何时序下生成的链接）
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest("a[href]");
+    if (a) fixA(a);
+  }, true);
+  // 产品卡图片 / 名称点击进详情
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest && e.target.closest("[data-detail-sku]");
+    if (!el) return;
+    if (e.target.closest("a, button, input, select, textarea")) return;
+    location.href = window.withShare("product.html?sku=" + encodeURIComponent(el.getAttribute("data-detail-sku")));
+  });
+})();
+</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>联系我们 — WhatsApp / 微信 / 企业微信 | Jinto Group</title>
+  <meta name="description" content="通过 WhatsApp、微信或企业微信客服联系 Jinto Group 销售团队，一对一咨询产品、供货与交期。">
+  <link rel="stylesheet" href="css/style.css?sharecode=S3ZOP4N4YI">
+
+
+
+<link rel="canonical" href="https://jinto-africa.com/contact.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jinto-africa.com/contact.html?lang=zh">
+<link rel="alternate" hreflang="en" href="https://jinto-africa.com/contact.html?lang=en">
+<link rel="alternate" hreflang="pt-PT" href="https://jinto-africa.com/contact.html?lang=pt">
+<link rel="alternate" hreflang="x-default" href="https://jinto-africa.com/contact.html">
+<meta name="keywords" content="联系我们,WhatsApp,微信,企业微信,莫桑比克采购 contact us, WhatsApp, WeChat, WeCom, Mozambique sourcing contacte-nos, WhatsApp, WeChat, Moçambique">
+<meta name="robots" content="index,follow">
+<meta name="geo.region" content="MZ">
+<meta name="geo.placename" content="Maputo, Mozambique">
+<meta name="geo.position" content="-25.969;32.573">
+<meta name="ICBM" content="-25.969, 32.573">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jinto Group">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:title" content="Contact Us — WhatsApp / WeChat / WeCom | Jinto Group">
+<meta property="og:description" content="Contact Jinto Group sales via WhatsApp, WeChat or WeCom live chat for product, supply and lead-time inquiries.">
+<meta property="og:url" content="https://jinto-africa.com/contact.html">
+<meta property="og:image" content="https://jinto-africa.com/images/logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact Us — WhatsApp / WeChat / WeCom | Jinto Group">
+<meta name="twitter:description" content="Contact Jinto Group sales via WhatsApp, WeChat or WeCom live chat for product, supply and lead-time inquiries.">
+<meta name="twitter:image" content="https://jinto-africa.com/images/logo.jpg">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://jinto-africa.com/#organization", "name": "Jinto Group", "alternateName": "金拓集团", "legalName": "Jinto Group", "url": "https://jinto-africa.com/", "logo": "https://jinto-africa.com/images/logo.jpg", "areaServed": ["Mozambique", "Zambia", "East Africa", "Southern Africa"], "address": {"@type": "PostalAddress", "addressCountry": "MO", "addressLocality": "Maputo"}, "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": "+86-139-3043-3358", "email": "paul_gaoyiqi@163.com", "availableLanguage": ["Chinese", "English", "Portuguese"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://jinto-africa.com/#website", "url": "https://jinto-africa.com/", "name": "Jinto Group", "inLanguage": ["zh-CN", "en", "pt-PT"], "publisher": {"@id": "https://jinto-africa.com/#organization"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://jinto-africa.com/contact.html#webpage", "url": "https://jinto-africa.com/contact.html", "name": "Contact Us — WhatsApp / WeChat / WeCom | Jinto Group", "description": "Contact Jinto Group sales via WhatsApp, WeChat or WeCom live chat for product, supply and lead-time inquiries.", "inLanguage": ["zh-CN", "en", "pt-PT"], "isPartOf": {"@id": "https://jinto-africa.com/#website"}, "about": {"@id": "https://jinto-africa.com/#organization"}}</script>
+
+</head>
+<body><header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><div class="brand-mark">J</div><div><div class="brand-name">Jinto Group</div><div class="brand-sub">Mozambique · China</div></div></a>
+    <nav class="nav" id="nav">
+      <a href="products.html" data-i18n="nav_products">产品</a><a href="index.html#categorias" data-i18n="nav_categories">品类</a><a href="about.html" data-i18n="nav_about">关于我们</a><a href="downloads.html" data-i18n="nav_downloads">资料下载</a><a href="rfq.html" class="nav-rfq" data-i18n="rfq">询价单 <span class="rfq-badge" data-rfq-badge style="display:none"></span></a><a href="contact.html" data-i18n="nav_contact">联系我们</a>
+    </nav>
+    <div class="header-actions"><div class="lang-switch"></div><a href="#" class="btn btn-whatsapp btn-sm" data-wa data-i18n="quote_now">询价咨询</a><button class="btn btn-outline btn-sm mobile-toggle" id="mobile-toggle">Menu</button></div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="container"><span class="eyebrow" data-i18n="contact_eyebrow">联系我们</span><h1 data-i18n="contact_title">联系销售团队</h1><p data-i18n="contact_desc">通过 WhatsApp、微信或企业微信客服联系我们，一对一沟通供货与采购需求。</p></div>
+</section>
+<section>
+  <div class="container">
+    <!-- 三通道：WhatsApp / 微信 / 企业微信客服 -->
+    <div class="channel-grid">
+      <div class="channel-card wa">
+        <h3 id="wa-title-icon">WhatsApp</h3>
+        <p data-i18n="contact_wa_desc">点击直接打开对话，产品信息自动带入。</p>
+        <div class="qr-meta"><div class="wx-id-label" data-i18n="footer_whatsapp">WhatsApp</div><div class="wx-id-value" data-site-whatsapp>+86 139 3043 3358</div></div>
+        <a href="#" class="btn btn-whatsapp btn-block" style="margin-top:14px" data-wa data-i18n="contact_wa_btn">打开 WhatsApp</a>
+      </div>
+      <div class="channel-card wx" id="wechat">
+        <h3 id="wx-title-icon">微信</h3>
+        <p data-i18n="contact_wx_desc">扫码添加或搜索微信号，随时咨询。</p>
+        <div class="qr-wrap">
+          <div class="qr-box" data-wechat-qr></div>
+          <div class="qr-meta">
+            <div class="wx-id-label" data-i18n="contact_wx_id">微信号</div>
+            <div class="wx-id-value" data-site-wechat>gaoyiqi123456</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-wechat btn-block" data-copy-wechat="gaoyiqi123456" data-site-wechat-btn data-i18n="contact_wx_btn">复制微信号</button>
+      </div>
+      <div class="channel-card live">
+        <h3 id="live-title-icon"><span data-i18n="contact_live_title">企业微信客服</span></h3>
+        <p data-i18n="contact_live_desc">点击在线发起会话，在浏览器或企业微信中直接沟通。</p>
+        <div class="qr-meta"><div class="wx-id-label" data-i18n="contact_live_hint">工作时间实时响应</div><div class="wx-id-value" data-i18n="contact_live_value">网页会话 · 实时响应</div></div>
+        <a href="#" class="btn btn-live btn-block" style="margin-top:14px" data-site-livechat target="_blank" rel="noopener" data-i18n="contact_live_btn">打开企业微信客服</a>
+      </div>
+    </div>
+
+    <div class="contact-layout">
+      <div>
+        <div class="contact-block"><h3 data-i18n="footer_country">莫桑比克</h3><p data-i18n="address_text">联系人 高轶奇（Paul Gao） · 中国采购 · 验货 · 交付配套服务</p></div>
+        <div class="contact-block"><h3>E-mail</h3><p data-site-email>paul_gaoyiqi@163.com</p></div>
+        <div class="logistics-inline" style="margin-top:14px" id="contact-log"><span data-i18n="logistics_inline">中国集货后空运或海运发往海外，运费实报实销，配套单证；交期以书面沟通确认为准。</span></div>
+        <div class="hero-note" style="margin-top:14px" data-i18n="hero_note">本站仅作公司与产品展示，不在线报价、不在线收款。供货、交期与成交均通过 WhatsApp / 微信 / 企业微信客服一对一沟通。</div>
+      </div>
+      <div class="contact-form-card">
+        <h3 data-i18n="contact_form_title">或填写采购需求</h3>
+        <form id="contact-form">
+          <div class="field"><label data-i18n="field_name">姓名</label><input name="name" required></div>
+          <div class="field"><label data-i18n="field_company">公司</label><input name="company"></div>
+          <div class="field"><label data-i18n="field_country">国家</label><input name="country" placeholder="Moçambique"></div>
+          <div class="field"><label data-i18n="field_whatsapp">WhatsApp / 电话</label><input name="phone" required></div>
+          <div class="field"><label data-i18n="field_interest">感兴趣的产品</label><input name="interest" placeholder="SKU 或产品名称"></div>
+          <div class="field"><label data-i18n="field_qty">预计数量</label><input name="qty"></div>
+          <div class="field"><label data-i18n="field_msg">留言（选填）</label><textarea name="message" rows="3"></textarea></div>
+          <button class="btn btn-whatsapp btn-block" type="submit" data-i18n="send_btn">通过 WhatsApp 发送</button>
+          <div class="form-note" data-i18n="form_note">提交后会打开 WhatsApp 并自动填入您填写的信息。</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><h4>Jinto Group</h4><p data-i18n="footer_tag">面向莫桑比克及东非的批发供应服务。中国集货，空运 / 海运可发往海外。</p></div>
+    <div><h4 data-i18n="footer_menu">导航</h4><ul><li><a href="products.html" data-i18n="nav_products">产品</a></li><li><a href="about.html" data-i18n="nav_about">关于我们</a></li><li><a href="downloads.html" data-i18n="nav_downloads">资料下载</a></li><li><a href="contact.html" data-i18n="nav_contact">联系我们</a></li></ul></div>
+    <div><h4 data-i18n="footer_contact">联系方式</h4><p>WhatsApp: <span data-site-whatsapp>+86 139 3043 3358</span><br>微信: <span data-site-wechat>gaoyiqi123456</span><br><span data-site-email>paul_gaoyiqi@163.com</span></p></div>
+  </div>
+  <div class="container footer-bottom">© 2026 Jinto Group. <span data-i18n="footer_rights">保留所有权利。</span></div>
+  <div class="container footer-disclaimer" data-i18n="footer_disclaimer">独立采购代理，非品牌授权经销商。所有商标归各自权利人所有。</div>
+</footer>
+<script src="js/icons.js?sharecode=S3ZOP4N4YI"></script><script src="data/products.js?sharecode=S3ZOP4N4YI"></script><script src="js/rfq.js?sharecode=S3ZOP4N4YI"></script><script src="js/main.js?sharecode=S3ZOP4N4YI"></script>
+<script>
+  document.getElementById("contact-log").insertAdjacentHTML("afterbegin", window.icon("clock"));
+  document.getElementById("wa-title-icon").insertAdjacentHTML("afterbegin", window.icon("chat"));
+  document.getElementById("wx-title-icon").insertAdjacentHTML("afterbegin", window.icon("chat"));
+  document.getElementById("live-title-icon").insertAdjacentHTML("afterbegin", window.icon("chat"));
+  // 复制微信号按钮同步真实微信号
+  document.querySelector("[data-site-wechat-btn]").setAttribute("data-copy-wechat", document.querySelector("[data-site-wechat]").textContent.trim());
+</script>
+</body>
+</html>
