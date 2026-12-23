@@ -589,7 +589,7 @@
     try {
       var bn = brandText(p) || "";
       var url = new URL(location.href);
-      var canonical = url.origin + url.pathname.replace(/\/$/, "") + "?sku=" + encodeURIComponent(p.sku);
+      var canonical = "https://www.jintogroupafrica.com" + url.pathname.replace(/\/$/, "") + "?sku=" + encodeURIComponent(p.sku);
       var ld = {
         "@context": "https://schema.org",
         "@type": "Product",
@@ -598,7 +598,7 @@
         "mpn": p.model || p.sku,
         "name": val(p.name),
         "description": val(p.name) + (val(p.specs).length ? " — " + val(p.specs).join(" / ") : ""),
-        "image": new URL(p.image, location.href).href,
+        "image": new URL(p.image, "https://www.jintogroupafrica.com/").href,
         "category": val(data.categories.filter(function (c) { return c.id === p.category; })[0] ? data.categories.filter(function (c) { return c.id === p.category; })[0].name : {}),
         "offers": {
           "@type": "Offer",

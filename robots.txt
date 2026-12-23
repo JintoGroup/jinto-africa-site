@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://jintogroupafrica.com/sitemap.xml
+Sitemap: https://www.jintogroupafrica.com/sitemap.xml
 
 # Disallow sharecode query-param duplicates; lang handled via hreflang
 Disallow: /*?sharecode=*
