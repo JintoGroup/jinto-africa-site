@@ -67,7 +67,7 @@
     var el = e.target && e.target.closest && e.target.closest("[data-detail-sku]");
     if (!el) return;
     if (e.target.closest("a, button, input, select, textarea")) return;
-    location.href = window.withShare("product.html?sku=" + encodeURIComponent(el.getAttribute("data-detail-sku")));
+    location.href = window.withShare("product?sku=" + encodeURIComponent(el.getAttribute("data-detail-sku")));
   });
 })();
 </script>
@@ -76,7 +76,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jinto Group 金拓集团 — 中国采购 · 莫桑比克及东非交付</title>
   <meta name="description" content="Jinto Group 金拓集团：连接中国优质供应链与莫桑比克及周边市场，手机、电脑、打印机、办公用品、劳保用品一站式批发供应，WhatsApp/微信一对一询价。">
-  <link rel="stylesheet" href="css/style.css?sharecode=S3ZOP4N4YI">
+  <link rel="stylesheet" href="css/style.css">
 
 
 
@@ -115,7 +115,7 @@
 </head>
 <body><header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="./">
       <div class="brand-mark">J</div>
       <div>
         <div class="brand-name">Jinto Group</div>
@@ -123,11 +123,11 @@
       </div>
     </a>
     <nav class="nav" id="nav">
-      <a href="products.html" data-i18n="nav_products">产品</a>
-      <a href="index.html#categorias" data-i18n="nav_categories">品类</a>
-      <a href="about.html" data-i18n="nav_about">关于我们</a>
-      <a href="downloads.html" data-i18n="nav_downloads">资料下载</a>
-      <a href="rfq.html" class="nav-rfq" data-i18n="rfq">询价单 <span class="rfq-badge" data-rfq-badge style="display:none"></span></a><a href="contact.html" data-i18n="nav_contact">联系我们</a>
+      <a href="products" data-i18n="nav_products">产品</a>
+      <a href="./#categorias" data-i18n="nav_categories">品类</a>
+      <a href="about" data-i18n="nav_about">关于我们</a>
+      <a href="downloads" data-i18n="nav_downloads">资料下载</a>
+      <a href="rfq" class="nav-rfq" data-i18n="rfq">询价单 <span class="rfq-badge" data-rfq-badge style="display:none"></span></a><a href="contact" data-i18n="nav_contact">联系我们</a>
     </nav>
     <div class="header-actions">
       <div class="lang-switch"></div>
@@ -151,9 +151,9 @@
       <h1><span data-i18n="hero_title_a">Jinto Group</span><span data-i18n="hero_title_b">金拓集团</span></h1>
       <p data-i18n="hero_desc">我们为中国优质商品与莫桑比克及周边市场架起采购桥梁。手机、电脑、打印机、办公用品、劳保用品等多品类一站式供应，服务企业与渠道商。</p>
       <div class="hero-actions">
-        <a href="products.html" class="btn btn-primary" data-i18n="hero_btn1">浏览产品</a>
+        <a href="products" class="btn btn-primary" data-i18n="hero_btn1">浏览产品</a>
         <a href="#" class="btn btn-whatsapp" data-wa data-i18n="hero_btn2">WhatsApp 咨询</a>
-        <a href="contact.html#wechat" class="btn btn-wechat" data-i18n="hero_btn3">微信咨询</a>
+        <a href="contact#wechat" class="btn btn-wechat" data-i18n="hero_btn3">微信咨询</a>
       </div>
       <div class="hero-note" data-i18n="hero_note">本站仅作公司与产品展示，不在线报价、不在线收款。价格、交期与成交均通过 WhatsApp / 微信一对一沟通。</div>
     </div>
@@ -207,7 +207,7 @@
     <div class="section-head">
       <h2 data-i18n="feat_title">主营品类精选</h2>
       <p data-i18n="feat_subtitle">为批发买家挑选</p>
-      <a class="link" href="products.html" data-i18n="view_all">查看全部产品</a>
+      <a class="link" href="products" data-i18n="view_all">查看全部产品</a>
     </div>
     <div class="product-grid" id="featured-grid"></div>
   </div>
@@ -235,6 +235,24 @@
   </div>
 </section>
 
+<section class="faq-band">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="why_eyebrow">常见问题</span>
+      <h2 data-i18n="faq_title">常见问题</h2>
+      <p data-i18n="faq_sub">关于产品、询价、物流与付款的常见问题</p>
+    </div>
+    <div class="faq-list">
+      <details><summary data-i18n="faq_q1">你们提供哪些产品？</summary><p data-i18n="faq_a1">覆盖手机、电脑、打印机、办公用品、劳保用品等 10 大品类，一站式代采。</p></details>
+      <details><summary data-i18n="faq_q2">如何询价与下单？</summary><p data-i18n="faq_a2">浏览目录记录型号，WhatsApp / 微信一对一报价成交。</p></details>
+      <details><summary data-i18n="faq_q3">物流与交期多久？</summary><p data-i18n="faq_a3">中国采购、深圳集货发运，到货通常 3–6 周。</p></details>
+      <details><summary data-i18n="faq_q4">付款方式是怎样的？</summary><p data-i18n="faq_a4">小单现结；大单定金加尾款，商务协商。</p></details>
+      <details><summary data-i18n="faq_q5">有起订量要求吗？</summary><p data-i18n="faq_a5">整箱起订视品类沟通，支持小批量试单。</p></details>
+      <details><summary data-i18n="faq_q6">如何联系你们？</summary><p data-i18n="faq_a6">WhatsApp / 微信 / 企业微信，或提交询价单。</p></details>
+    </div>
+  </div>
+</section>
+
 <section class="cta-band">
   <div class="container">
     <div>
@@ -243,7 +261,7 @@
     </div>
     <div class="hero-actions">
       <a href="#" class="btn btn-whatsapp" data-wa data-i18n="cta_btn">WhatsApp 咨询</a>
-      <a href="contact.html#wechat" class="btn btn-wechat" data-i18n="cta_btn2">微信咨询</a>
+      <a href="contact#wechat" class="btn btn-wechat" data-i18n="cta_btn2">微信咨询</a>
     </div>
   </div>
 </section>
@@ -257,10 +275,10 @@
     <div>
       <h4 data-i18n="footer_menu">导航</h4>
       <ul>
-        <li><a href="products.html" data-i18n="nav_products">产品</a></li>
-        <li><a href="about.html" data-i18n="nav_about">关于我们</a></li>
-        <li><a href="downloads.html" data-i18n="nav_downloads">资料下载</a></li>
-        <li><a href="contact.html" data-i18n="nav_contact">联系我们</a></li>
+        <li><a href="products" data-i18n="nav_products">产品</a></li>
+        <li><a href="about" data-i18n="nav_about">关于我们</a></li>
+        <li><a href="downloads" data-i18n="nav_downloads">资料下载</a></li>
+        <li><a href="contact" data-i18n="nav_contact">联系我们</a></li>
       </ul>
     </div>
     <div>
@@ -272,9 +290,9 @@
   <div class="container footer-disclaimer" data-i18n="footer_disclaimer">独立采购代理，非品牌授权经销商。所有商标归各自权利人所有。</div>
 </footer>
 
-<script src="js/icons.js?sharecode=S3ZOP4N4YI"></script>
-<script src="data/products.js?sharecode=S3ZOP4N4YI"></script>
-<script src="js/rfq.js?sharecode=S3ZOP4N4YI"></script><script src="js/main.js?sharecode=S3ZOP4N4YI"></script>
+<script src="js/icons.js"></script>
+<script src="data/products.js"></script>
+<script src="js/rfq.js"></script><script src="js/main.js"></script>
 <script>
   document.getElementById("log-icon-slot").innerHTML = window.icon("clock");
   document.getElementById("wa-icon-slot").innerHTML = window.icon("truck");

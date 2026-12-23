@@ -82,6 +82,7 @@
       address_text: "高轶奇（Paul Gao） · 中国采购 · 验货 · 交付配套服务",
       quote_title_zh: "询价单", quote_title_en: "Quotation request", quote_title_pt: "Pedido de cotação",
       q_name: "姓名", q_company: "公司", q_country: "国家 · WhatsApp", q_sku: "型号", q_product: "产品", q_qty: "数量", q_notes: "备注", price_note: "价格、交期与付款方式请在 WhatsApp / 微信一对一咨询。",
+      "faq_title": "常见问题", "faq_sub": "关于产品、询价、物流与付款的常见问题", "faq_q1": "你们提供哪些产品？", "faq_a1": "覆盖手机、电脑笔记本、打印机及耗材、办公用品、劳保用品、音频设备、医疗器械等 10 大品类，一站式代采供应，服务企业与渠道商。", "faq_q2": "如何询价与下单？", "faq_a2": "浏览产品目录记录型号，通过 WhatsApp 或微信一对一咨询，销售按型号报价、确认交期与付款，成交后安排采购与发运。", "faq_q3": "物流与交期多久？", "faq_a3": "所有商品自中国采购、深圳集货后发运，跨境采购与清关需时间，到货通常 3–6 周，请提前规划库存。", "faq_q4": "付款方式是怎样的？", "faq_a4": "小单现结；大单定金加尾款，商务协商。具体以双方书面沟通确认为准。", "faq_q5": "有起订量要求吗？", "faq_a5": "整箱起订视品类沟通，支持小批量试单，欢迎新客户先试样品。", "faq_q6": "如何联系你们？", "faq_a6": "通过 WhatsApp、微信或企业微信客服联系，也可在询价单填写需求，销售会尽快回复。"
     },
     en: {
       rfq: "RFQ list", nav_products: "Products", nav_categories: "Categories", nav_about: "About us", nav_downloads: "Resources", nav_contact: "Contact", quote_now: "Enquire",
@@ -151,6 +152,7 @@
       address_text: "Paul Gao · Sourcing, inspection & delivery support in China",
       quote_title_zh: "询价单", quote_title_en: "Quotation request", quote_title_pt: "Pedido de cotação",
       q_name: "Name", q_company: "Company", q_country: "Country · WhatsApp", q_sku: "Model", q_product: "Product", q_qty: "Qty", q_notes: "Notes", price_note: "Price, lead time and payment terms are discussed one-to-one on WhatsApp / WeChat.",
+      "faq_title": "FAQ", "faq_sub": "Common questions about products, enquiries, logistics and payment", "faq_q1": "What products do you offer?", "faq_a1": "Smartphones, computers & laptops, printers & consumables, office supplies, PPE, audio, medical equipment and more across 10 categories — one-stop sourcing for businesses and distributors.", "faq_q2": "How do I enquire and order?", "faq_a2": "Browse the catalog, note the models, then chat one-to-one on WhatsApp or WeChat. Sales quote by model, confirm lead time and payment, then arrange sourcing and shipping.", "faq_q3": "What are the shipping and lead times?", "faq_a3": "All goods are sourced in China and consolidated in Shenzhen before shipping. Cross-border sourcing and customs clearance take time — delivery is usually 3–6 weeks. Plan inventory in advance.", "faq_q4": "What are the payment terms?", "faq_a4": "Small orders paid in full; larger orders use deposit plus balance, negotiable. Confirmed in writing.", "faq_q5": "Is there a minimum order quantity?", "faq_a5": "MOQ by carton varies by category; small trial orders are welcome — new customers are encouraged to test with samples first.", "faq_q6": "How do I contact you?", "faq_a6": "Reach us via WhatsApp, WeChat or WeCom, or submit an RFQ form and our sales team will respond promptly."
     },
     pt: {
       rfq: "Pedido de cotação", nav_products: "Produtos", nav_categories: "Categorias", nav_about: "Sobre nós", nav_downloads: "Documentos", nav_contact: "Contacto", quote_now: "Consultar",
@@ -220,6 +222,7 @@
       address_text: "Paul Gao · Sourcing, inspeção e entrega na China",
       quote_title_zh: "询价单", quote_title_en: "Quotation request", quote_title_pt: "Pedido de cotação",
       q_name: "Nome", q_company: "Empresa", q_country: "País · WhatsApp", q_sku: "Modelo", q_product: "Produto", q_qty: "Qtd.", q_notes: "Observações", price_note: "Preço, prazo e condições de pagamento são tratados individualmente no WhatsApp / WeChat.",
+      "faq_title": "Perguntas frequentes", "faq_sub": "Perguntas comuns sobre produtos, consultas, logística e pagamento", "faq_q1": "Que produtos oferecem?", "faq_a1": "Telemóveis, computadores e portáteis, impressoras e consumíveis, material de escritório, EPI, áudio, equipamento médico e mais, em 10 categorias — fornecimento completo para empresas e distribuidores.", "faq_q2": "Como consulto e encomendo?", "faq_a2": "Navegue pelo catálogo, anote os modelos e fale individualmente no WhatsApp ou WeChat. As vendas cotam por modelo, confirmam prazo e pagamento, e tratam da compra e envio.", "faq_q3": "Quais são os prazos de envio?", "faq_a3": "Todas as mercadorias são compradas na China e consolidadas em Shenzhen antes do envio. Compra e desalfandegamento demoram — a entrega leva normalmente 3–6 semanas. Planeie o stock com antecedência.", "faq_q4": "Quais são as condições de pagamento?", "faq_a4": "Encomendas pequenas pagas à vista; encomendas maiores usam sinal e saldo, negociável. Confirmado por escrito.", "faq_q5": "Há quantidade mínima?", "faq_a5": "O MOQ por caixa varia por categoria; aceitamos pequenas encomendas de teste — os novos clientes podem começar com amostras.", "faq_q6": "Como vos contacto?", "faq_a6": "Contacte-nos via WhatsApp, WeChat ou WeCom, ou envie o formulário de cotação e a nossa equipa responderá rapidamente."
     }
   };
 
@@ -266,6 +269,27 @@
         return '<button type="button" data-lang="' + l + '" class="lang-opt' + (l === lang ? " active" : "") + '" title="' + LANG_FULL[l] + '">' + LANG_LABEL[l] + '</button>';
       }).join("");
     });
+    injectFaqJsonLd();
+  }
+
+  function injectFaqJsonLd() {
+    // FAQPage 结构化数据：利于 AI/大模型（GEO）与搜索引擎富媒体结果引用常见问题
+    try {
+      var qas = [];
+      for (var i = 1; i <= 6; i++) {
+        var q = t("faq_q" + i), a = t("faq_a" + i);
+        if (q && q.indexOf("faq_q") === -1) qas.push({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } });
+      }
+      if (!qas.length) return;
+      var old = document.getElementById("faq-jsonld");
+      if (old) old.remove();
+      var ld = { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qas };
+      var s = document.createElement("script");
+      s.type = "application/ld+json";
+      s.id = "faq-jsonld";
+      s.textContent = JSON.stringify(ld);
+      document.head.appendChild(s);
+    } catch (e) {}
   }
 
   function setLang(next) {
@@ -321,7 +345,7 @@
         '<div class="rfq-add-row"><input type="number" min="1" value="1" class="rfq-qty" data-qty-for="' + p.sku + '" aria-label="' + t("qty") + '">' +
         '<button type="button" class="btn btn-rfq btn-sm" data-add-rfq="' + p.sku + '">' + (window.RFQ ? window.RFQ.t("add_to_rfq") : "加入询价单") + '</button></div>' +
         '<a class="btn btn-whatsapp btn-sm btn-block" target="_blank" rel="noopener" href="' + waLink(inquiryText(p)) + '">' + window.icon("chat") + ' ' + t("inquire") + '</a>' +
-        '<a class="btn btn-outline btn-sm btn-block" href="product.html?sku=' + encodeURIComponent(p.sku) + '">' + t("view_details") + '</a>' +
+        '<a class="btn btn-outline btn-sm btn-block" href="product?sku=' + encodeURIComponent(p.sku) + '">' + t("view_details") + '</a>' +
       '</div></article>';
   }
 
@@ -332,7 +356,7 @@
 
   function categoryCard(c) {
     var count = data.products.filter(function (p) { return p.category === c.id; }).length;
-    return '<a class="category-card" href="products.html?cat=' + c.id + '">' +
+    return '<a class="category-card" href="products?cat=' + c.id + '">' +
       '<div class="category-icon">' + window.icon(c.icon) + '</div>' +
       '<div><h3>' + val(c.name) + '</h3><p>' + val(c.desc) + ' · ' + count + '</p></div></a>';
   }
@@ -422,7 +446,7 @@
         : (window.icon ? window.icon("box") : "");
       var badge = p.badge ? '<span class="hero-discount">' + val(p.badge) + '</span>' : "";
       return '<a class="hero-panel' + (i === 0 ? " active" : "") + '" data-panel="' + i + '" ' +
-        'href="' + window.withShare("product.html?sku=" + encodeURIComponent(p.sku)) + '">' +
+        'href="' + window.withShare("product?sku=" + encodeURIComponent(p.sku)) + '">' +
         '<div class="hero-panel-img">' + img + badge + '</div>' +
         '<div class="hero-panel-caption"><div class="hero-slide-name">' + val(p.name) + '</div>' +
         (brandText(p) ? '<div class="hero-slide-brand">' + brandText(p) + '</div>' : '') + '</div>' +
@@ -435,7 +459,7 @@
         ? '<img src="' + window.withShare(p.image) + '" alt="" loading="lazy">'
         : (window.icon ? window.icon("box") : "");
       return '<a class="hero-list-item' + (i === 0 ? " active" : "") + '" data-index="' + i + '" ' +
-        'href="' + window.withShare("product.html?sku=" + encodeURIComponent(p.sku)) + '">' +
+        'href="' + window.withShare("product?sku=" + encodeURIComponent(p.sku)) + '">' +
         '<span class="hero-list-thumb">' + thumb + '</span>' +
         '<span class="hero-list-info"><span class="hero-list-name">' + val(p.name) + '</span>' +
         (brandText(p) ? '<span class="hero-list-brand">' + brandText(p) + '</span>' : '') + '</span>' +
@@ -511,7 +535,7 @@
       var btn = e.target.closest(".filter-btn");
       if (!btn) return;
       var cat = btn.getAttribute("data-cat");
-      location.href = window.withShare(cat ? "products.html?cat=" + encodeURIComponent(cat) : "products.html");
+      location.href = window.withShare(cat ? "products?cat=" + encodeURIComponent(cat) : "products");
     });
     var input = document.getElementById("search-input");
     if (input) input.addEventListener("input", function () { renderProductGrid(true); });
@@ -532,7 +556,7 @@
       '<div class="detail-layout"><div>' +
         '<div class="detail-visual">' + productVisual(p) + '</div>' +
       '</div><div>' +
-        '<div class="breadcrumb"><a href="products.html?cat=' + p.category + '">' + t("back") + '</a></div>' +
+        '<div class="breadcrumb"><a href="products?cat=' + p.category + '">' + t("back") + '</a></div>' +
         (brandName ? '<div class="detail-brand">' + t("brand") + ': ' + brandName + '</div>' : '') +
         '<h1 class="detail-title">' + val(p.name) + '</h1>' +
         '<div class="detail-sku">' + p.sku + '</div>' +
@@ -549,7 +573,7 @@
           '<h3 style="font-size:14px;font-weight:600;margin:0 0 8px">' + t("inquire_title") + '</h3>' +
           '<div class="rfq-add-row rfq-add-row-detail"><input type="number" min="1" value="1" class="rfq-qty" data-qty-for="' + p.sku + '" aria-label="' + t("qty") + '">' +
           '<button type="button" class="btn btn-rfq btn-block" data-add-rfq="' + p.sku + '">' + (window.RFQ ? window.RFQ.t("add_to_rfq") : "加入询价单") + '</button></div>' +
-          '<a class="btn btn-outline btn-block" href="rfq.html" style="margin-top:8px">' + (window.RFQ ? window.RFQ.t("view_rfq") : "查看询价单") + ' <span data-rfq-badge style="display:none"></span></a>' +
+          '<a class="btn btn-outline btn-block" href="rfq" style="margin-top:8px">' + (window.RFQ ? window.RFQ.t("view_rfq") : "查看询价单") + ' <span data-rfq-badge style="display:none"></span></a>' +
           '<div class="contact-channels" style="margin-top:10px">' +
             '<a class="btn btn-whatsapp btn-block" target="_blank" rel="noopener" href="' + waLink(inquiryText(p)) + '">' + window.icon("chat") + ' ' + t("inquire_btn") + '</a>' +
             '<button type="button" class="btn btn-wechat btn-block" data-copy-wechat="' + wxId + '">' + t("inquire_btn2") + ' · ' + wxId + '</button>' +
@@ -557,6 +581,39 @@
         '</div>' +
       '</div></div>' +
       (related.length ? '<div style="margin-top:56px"><div class="section-head"><h2>' + t("related") + '</h2></div><div class="product-grid" id="related-grid">' + related.map(productCard).join("") + '</div></div>' : "");
+    injectProductJsonLd(p);
+  }
+
+  function injectProductJsonLd(p) {
+    // 注入 Product 结构化数据（schema.org）；代采模式不公开价格，offers 仅声明可售与币种
+    try {
+      var bn = brandText(p) || "";
+      var url = new URL(location.href);
+      var canonical = url.origin + url.pathname.replace(/\/$/, "") + "?sku=" + encodeURIComponent(p.sku);
+      var ld = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "@id": canonical,
+        "sku": p.sku,
+        "mpn": p.model || p.sku,
+        "name": val(p.name),
+        "description": val(p.name) + (val(p.specs).length ? " — " + val(p.specs).join(" / ") : ""),
+        "image": new URL(p.image, location.href).href,
+        "category": val(data.categories.filter(function (c) { return c.id === p.category; })[0] ? data.categories.filter(function (c) { return c.id === p.category; })[0].name : {}),
+        "offers": {
+          "@type": "Offer",
+          "url": canonical,
+          "availability": "https://schema.org/InStock",
+          "priceCurrency": "MZN",
+          "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "MZN" }
+        }
+      };
+      if (bn) ld.brand = { "@type": "Brand", "name": bn };
+      var s = document.createElement("script");
+      s.type = "application/ld+json";
+      s.textContent = JSON.stringify(ld);
+      document.head.appendChild(s);
+    } catch (e) {}
   }
 
   function renderCatalog() {
@@ -592,12 +649,12 @@
     var wrap = document.getElementById("download-list-wrap");
     if (!wrap) return;
     wrap.innerHTML =
-      downloadItem("PDF", "dl_catalog_zh", "catalog.html?lang=zh") +
-      downloadItem("PDF", "dl_catalog_en", "catalog.html?lang=en") +
-      downloadItem("PDF", "dl_catalog_pt", "catalog.html?lang=pt") +
-      downloadItem("DOC", "dl_quote_zh", "quote-template.html?lang=zh") +
-      downloadItem("DOC", "dl_quote_en", "quote-template.html?lang=en") +
-      downloadItem("DOC", "dl_quote_pt", "quote-template.html?lang=pt");
+      downloadItem("PDF", "dl_catalog_zh", "catalog?lang=zh") +
+      downloadItem("PDF", "dl_catalog_en", "catalog?lang=en") +
+      downloadItem("PDF", "dl_catalog_pt", "catalog?lang=pt") +
+      downloadItem("DOC", "dl_quote_zh", "quote-template?lang=zh") +
+      downloadItem("DOC", "dl_quote_en", "quote-template?lang=en") +
+      downloadItem("DOC", "dl_quote_pt", "quote-template?lang=pt");
   }
   function downloadItem(icon, titleKey, href) {
     return '<div class="download-item"><div class="doc-icon">' + icon + '</div>' +

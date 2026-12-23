@@ -259,7 +259,7 @@
     if (!cart.length) {
       rootEl.innerHTML = '<div class="rfq-empty"><div class="rfq-empty-icon">' + (root.icon ? root.icon("box") : "") + '</div>' +
         '<h2>' + t("empty_cart") + '</h2><p>' + t("empty_cart_d") + '</p>' +
-        '<a href="products.html" class="btn btn-primary">' + t("browse_products") + '</a></div>';
+        '<a href="products" class="btn btn-primary">' + t("browse_products") + '</a></div>';
       refreshBadge(); return;
     }
     var items = cart.map(function (x) {
@@ -300,7 +300,7 @@
           '<button type="button" class="btn btn-outline btn-block" id="rfq-copy">' + t("copy_list") + '</button>' +
           '<div class="rfq-dl-row"><button type="button" class="btn btn-outline btn-sm" id="rfq-dl-excel">' + t("download_excel") + '</button>' +
           '<button type="button" class="btn btn-outline btn-sm" id="rfq-dl-csv">' + t("download_csv") + '</button></div>' +
-          '<a href="contact.html#wechat" class="btn btn-wechat btn-block">' + t("chat_wx") + '</a>' +
+          '<a href="contact#wechat" class="btn btn-wechat btn-block">' + t("chat_wx") + '</a>' +
         '</div>' +
       '</aside></div>';
 
@@ -459,7 +459,7 @@
         '<div class="chat-panel" id="chat-panel">' +
           '<div class="chat-panel-head"><strong>' + t("chat_title") + '</strong><button type="button" id="chat-close">×</button></div>' +
           '<a class="chat-opt" href="' + wa + '" target="_blank" rel="noopener"><span class="chat-dot wa"></span>' + t("chat_wa") + '</a>' +
-          '<a class="chat-opt" href="contact.html#wechat"><span class="chat-dot wx"></span>' + t("chat_wx") + '</a>' +
+          '<a class="chat-opt" href="contact#wechat"><span class="chat-dot wx"></span>' + t("chat_wx") + '</a>' +
           (liveUrl
             ? '<a class="chat-opt" href="' + liveUrl + '" target="_blank" rel="noopener"><span class="chat-dot live"></span>' + t("chat_live") + '</a>'
             : '<button type="button" class="chat-opt" id="chat-live-soon"><span class="chat-dot live"></span>' + t("chat_live") + '</button>') +
